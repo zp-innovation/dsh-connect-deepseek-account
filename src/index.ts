@@ -206,7 +206,8 @@ export async function apply(ctx: any, initialConfig: any) {
 
   ctx?.inject?.(['webServer'], (webCtx: any) => {
     for (const route of webRoutes) {
-      webCtx?.webServer?.register?.(route);
+      const disposeRoute = webCtx?.webServer?.register?.(route);
+      if (typeof disposeRoute === 'function') disposers.push(disposeRoute);
     }
   });
 
