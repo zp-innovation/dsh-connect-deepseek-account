@@ -1,0 +1,3 @@
+patches:
+  - id: dsh-connect-deepseek-account
+    name: dsh-connect-deepseek-account
