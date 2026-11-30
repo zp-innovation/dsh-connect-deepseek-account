@@ -1,22 +1,24 @@
 {
   "name": "dsh-connect-deepseek-account",
-  "version": "0.1.0",
-  "description": "Connect the local signed-in DeepSeek account to the agent platform as a configurable LLM provider.",
+  "displayName": "DSH Connect DeepSeek Account",
+  "version": "0.1.1",
+  "description": "Connect the local signed-in DeepSeek account to agent platform as a configurable LLM provider.",
   "license": "MIT",
   "author": "LaoDing (老丁)",
+  "copyright": "Copyright (c) 2026 LaoDing",
+  "keywords": [
+    "dsh-plugin",
+    "agent platform",
+    "deepseek",
+    "model-provider",
+    "account"
+  ],
   "type": "module",
   "engines": {
     "node": "^22.19.0 || >=24.0.0"
   },
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
-  "files": [
-    "lib",
-    "locale",
-    "cordis.patch.yml",
-    "README.md",
-    "package.json"
-  ],
   "exports": {
     ".": {
       "types": "./lib/index.d.ts",
@@ -27,7 +29,16 @@
     "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "package.json"
+  ],
   "scripts": {
+    "prepare": "node build.mjs",
+    "prepack": "node scripts/check-pii.mjs && node build.mjs",
     "build": "node build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json --noEmit",
     "test": "vitest run",
@@ -35,18 +46,36 @@
     "check": "npm run typecheck && npm run build && npm run check:pii && npm run test"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "3.19.0",
-    "@earendil-works/pi-ai": "^1.3.0",
-    "@deepseek-ai/dsh-llm-pi-ai": "^0.2.2-rc.5"
+    "@deepseek-ai/schemastery": "3.19.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "*",
-    "@deepseek-ai/dsh-host-webserver": "*",
-    "@deepseek-ai/dsh-llm": "*",
-    "@deepseek-ai/dsh-llm-pi-ai": "*",
-    "@deepseek-ai/dsh-settings": "*",
-    "@earendil-works/pi-ai": "*",
+    "@deepseek-ai/cordis": ">=4.0.1-rc.1 <5.0.0 || >=4.0.2 <5.0.0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/schemastery": ">=3.18.1-rc.1 <4.0.0 || >=3.18.2 <4.0.0",
+    "@earendil-works/pi-ai": ">=0.85.0 <0.88.0 || >=1.0.0-0 <2.0.0",
     "react": "^18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5.0.0 || >=4.0.2 <5.0.0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.1.7-rc.1 <0.3.0-0",
+    "@types/node": "^22.20.0",
+    "@types/react": "^18.2.0",
+    "@earendil-works/pi-ai": "^1.3.0",
+    "esbuild": "^0.25.0",
+    "react": "^18.2.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
   },
   "dsh": {
     "bundle": {
@@ -62,15 +91,12 @@
       "platform": "web"
     }
   },
-  "devDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
-    "@deepseek-ai/dsh-host-webserver": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-llm": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-settings": "^0.2.2-rc.5",
-    "typescript": "^5.9.3",
-    "vitest": "^4.1.11",
-    "esbuild": "^0.25.0",
-    "react": "^18.2.0",
-    "@types/react": "^18.2.0"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zp-innovation/dsh-connect-deepseek-account.git"
+  },
+  "homepage": "https://github.com/zp-innovation/dsh-connect-deepseek-account#readme",
+  "bugs": {
+    "url": "https://github.com/zp-innovation/dsh-connect-deepseek-account/issues"
   }
 }
