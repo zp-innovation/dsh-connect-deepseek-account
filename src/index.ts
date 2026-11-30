@@ -16,17 +16,19 @@ export const name = PLUGIN_NAME;
 export const inject = ['llm', 'settings', 'credentials'];
 
 const providerSchema = z.object({
-  enabled: z.boolean().default(true).description('Enable this provider').volatile(),
-  visibleModels: z.array(z.string()).default([]).description('Visible model ids').volatile(),
-  reasoningEnabledModels: z.array(z.string()).default([]).description('Models with reasoning enabled').volatile(),
-  baseURL: z.string().default('https://api.deepseek.com').description('DeepSeek API base URL').volatile(),
+  enabled: z.boolean().default(true).description('Enable this provider'),
+  visibleModels: z.array(z.string()).default([]).description('Visible model ids'),
+  reasoningEnabledModels: z.array(z.string()).default([]).description('Models with reasoning enabled'),
+  baseURL: z.string().default('https://api.deepseek.com').description('DeepSeek API base URL'),
 });
 
 export const Config = z.object({
   enabled: z.boolean().default(true).description('Enable DeepSeek account provider').volatile(),
   pollIntervalSec: z.number().default(60).description('Credential/model status poll interval').volatile(),
   showSidebarPanel: z.boolean().default(false).description('Show the status panel in the sidebar').volatile(),
-  providers: z.dict(providerSchema).default({}).volatile(),
+  providers: z.object({
+    [PROVIDER_ID]: providerSchema,
+  }).default({}),
 });
 
 function settingsNamespaceOf(ctx: any): string {
