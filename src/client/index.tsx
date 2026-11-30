@@ -3,19 +3,18 @@ import { DeepSeekAccountCard } from './Card.js';
 import { createTranslator, type Locale } from './i18n.js';
 
 export const name = 'dsh-connect-deepseek-account';
-export const inject = ['slots', 'locale'];
+export const inject = ['slots'];
 
 const LOCALE_NS = 'settings.dsh-connect-deepseek-account';
 
 export function apply(ctx: any) {
-  const locale: Locale = ctx?.locale?.getSnapshot?.()?.active === 'en' ? 'en' : 'zh';
+  let locale: Locale = 'zh';
+  try {
+    locale = ctx?.locale?.getSnapshot?.()?.active === 'en' ? 'en' : 'zh';
+  } catch {}
   const t = createTranslator(locale);
   const sectionId = 'dsh-connect-deepseek-account.settings';
 
-  ctx?.locale?.register?.(LOCALE_NS, {
-    zh: { 'nav.panel': 'DeepSeek 账户' },
-    en: { 'nav.panel': 'DeepSeek Account' },
-  });
 
   ctx?.slots?.inject?.('settings.section', () => {
     const inner: any[] = [];
@@ -30,11 +29,4 @@ export function apply(ctx: any) {
     return inner;
   });
 
-  ctx?.slots?.inject?.('main', () => [
-    ctx.slots.register({
-      name: 'main',
-      id: 'dsh-connect-deepseek-account.main',
-      inject: () => ({ surface: 'main' }),
-    }, DeepSeekAccountCard),
-  ]);
 }
